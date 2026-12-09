@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PJOK Smart Coach &amp; AI Fit - Aplikasi Pembelajaran SMA (v3)</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 26px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.2);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.96rem;
+      opacity: 0.95;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--primary-dark);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button.btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      margin-top: 6px;
+    }
+
+    button.btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 3px 0;
+    }
+
+    .metric-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .ai-box {
+      background: var(--success-bg);
+      border-left: 4px solid var(--success-border);
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ai-box h3 {
+      font-size: 0.96rem;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+
+    .ai-box p {
+      font-size: 0.9rem;
+      color: #064e3b;
+    }
+
+    .workout-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .workout-list li {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .safety-note {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #78350f;
+      margin-top: 14px;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding: 28px 14px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 9px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    /* Timer Styles */
+    .timer-display {
+      text-align: center;
+      padding: 24px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .timer-phase {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+
+    .timer-clock {
+      font-size: 3.6rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0;
+    }
+
+    .timer-round {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .timer-controls button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-start { background: #10b981; color: #fff; }
+    .btn-pause { background: #f59e0b; color: #fff; }
+    .btn-reset { background: #64748b; color: #fff; }
+
+    /* Quiz Styles */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .quiz-item.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .quiz-item.incorrect {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .quiz-item p.q-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .quiz-option {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 400;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .quiz-option:hover {
+      background: rgba(15, 118, 110, 0.06);
+    }
+
+    .quiz-option input {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.86rem;
+      color: #334155;
+    }
+
+    .quiz-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      font-weight: 600;
+      color: #064e3b;
+      display: none;
+    }
+
+    .status-toast {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #065f46;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">KARYA DIGITAL PJOK SMA • KODING &amp; KECERDASAN ARTIFISIAL</div>
+      <h1>PJOK Smart Coach &amp; AI Fit</h1>
+      <p>Aplikasi interaktif pembelajaran PJOK tingkat SMA berbasis algoritma kebugaran dan sistem rekomendasi AI adaptif.</p>
+    </header>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-coach">1. AI Coach &amp; Analisis Kebugaran</button>
+      <button type="button" class="tab-btn" data-tab="tab-timer">2. Timer Latihan Interval (Lapangan)</button>
+      <button type="button" class="tab-btn" data-tab="tab-quiz">3. Kuis Literasi PJOK &amp; AI (10 Soal)</button>
+      <button type="button" class="tab-btn" data-tab="tab-rekap">4. Rekap Kelas &amp; Ekspor CSV</button>
+    </div>
+
+    <!-- TAB 1: AI COACH -->
+    <div id="tab-coach" class="tab-panel active">
+      <div class="grid">
+        <section class="card">
+          <h2>Input Profil &amp; Target Kebugaran Siswa</h2>
+          <form id="fitForm">
+            <div class="form-group">
+              <label for="nama">Nama Siswa / Kelas</label>
+              <input type="text" id="nama" placeholder="Contoh: Raka Pratama - XI MIPA 2" required />
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="usia">Usia (Tahun)</label>
+                <input type="number" id="usia" min="14" max="19" value="16" required />
+              </div>
+              <div class="form-group">
+                <label for="gender">Jenis Kelamin</label>
+                <select id="gender">
+                  <option value="L">Laki-laki</option>
+                  <option value="P">Perempuan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="tinggi">Tinggi Badan (cm)</label>
+                <input type="number" id="tinggi" min="130" max="210" value="170" required />
+              </div>
+              <div class="form-group">
+                <label for="berat">Berat Badan (kg)</label>
+                <input type="number" id="berat" min="35" max="150" value="62" required />
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="level">Tingkat Kebugaran Awal</label>
+                <select id="level">
+                  <option value="pemula">Pemula (Jarang olahraga rutin)</option>
+                  <option value="menengah" selected>Menengah (Olahraga 1–2x/minggu)</option>
+                  <option value="aktif">Aktif / Atlet Sekolah (3x+/minggu)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fokus">Fokus Latihan PJOK</label>
+                <select id="fokus">
+                  <option value="kardio">Daya Tahan Kardio (VO2 Max / Lari)</option>
+                  <option value="kekuatan">Kekuatan &amp; Daya Tahan Otot</option>
+                  <option value="kelincahan">Kelincahan, Kecepatan &amp; Koordinasi</option>
+                  <option value="kebugaran">Kebugaran Jasmani Umum</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="durasi">Durasi Latihan (Menit)</label>
+                <input type="number" id="durasi" min="15" max="120" value="35" required />
+              </div>
+              <div class="form-group">
+                <label for="kondisi">Kondisi / Catatan Siswa</label>
+                <select id="kondisi">
+                  <option value="segar">Bugar &amp; Siap Latihan</option>
+                  <option value="pegal">Pegal Otot Ringan (DOMS)</option>
+                  <option value="kurang_tidur">Kurang Tidur / Sedikit Lelah</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Analisis &amp; Buat Rencana Latihan AI</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Hasil Analisis &amp; Rekomendasi AI Coach</h2>
+          <div id="outputArea" class="empty-state">
+            Isi data profil siswa di sebelah kiri lalu klik <strong>"Analisis &amp; Buat Rencana Latihan AI"</strong> untuk melihat metrik fisik dan program latihan.
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 2: TIMER INTERVAL -->
+    <div id="tab-timer" class="tab-panel">
+      <section class="card">
+        <h2>Timer Latihan Sirkuit &amp; Interval PJOK</h2>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">
+          Gunakan saat praktik kebugaran jasmani di lapangan untuk mengatur waktu kerja dan istirahat siswa secara otomatis dengan sinyal suara (beep).
+        </p>
+
+        <div class="row-2" style="margin-bottom:16px;">
+          <div class="form-group">
+            <label for="workSec">Durasi Kerja / Gerak (Detik)</label>
+            <input type="number" id="workSec" min="5" max="300" value="30" />
+          </div>
+          <div class="form-group">
+            <label for="restSec">Durasi Istirahat (Detik)</label>
+            <input type="number" id="restSec" min="3" max="180" value="15" />
+          </div>
+        </div>
+
+        <div class="form-group" style="max-width: 240px;">
+          <label for="totalRounds">Jumlah Ronde / Pos</label>
+          <input type="number" id="totalRounds" min="1" max="20" value="4" />
+        </div>
+
+        <div class="timer-display">
+          <div class="timer-phase" id="timerPhase">SIAP MULAI</div>
+          <div class="timer-clock" id="timerClock">00:30</div>
+          <div class="timer-round" id="timerRound">Ronde 1 dari 4</div>
+          <div class="timer-controls">
+            <button type="button" class="btn-start" id="startTimerBtn">Mulai</button>
+            <button type="button" class="btn-pause" id="pauseTimerBtn">Jeda</button>
+            <button type="button" class="btn-reset" id="resetTimerBtn">Reset</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: KUIS PJOK & AI -->
+    <div id="tab-quiz" class="tab-panel">
+      <section class="card">
+        <h2>Kuis Literasi PJOK, Koding &amp; Kecerdasan Artifisial (10 Soal)</h2>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:16px;">
+          Isi nama siswa terlebih dahulu jika ingin nilai kuis otomatis masuk ke tab Rekap Kelas, lalu jawab ke-10 pertanyaan di bawah ini.
+        </p>
+
+        <div class="form-group" style="max-width: 420px; margin-bottom: 18px;">
+          <label for="quizNama">Nama Siswa / Kelas (Opsional untuk Rekap Nilai)</label>
+          <input type="text" id="quizNama" placeholder="Contoh: Siti Aisyah - XI IPS 1" />
+        </div>
+
+        <form id="quizForm">
+          <div class="quiz-item" data-q="q1">
+            <p class="q-title">1. Rumus dasar untuk memperkirakan Denyut Nadi Maksimal (DNM) siswa SMA adalah...</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="a" /> 200 − usia</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="b" /> 220 − usia</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="c" /> 180 + usia</label>
+            <div class="quiz-feedback" id="fb-q1"></div>
+          </div>
+
+          <div class="quiz-item" data-q="q2">
+            <p class="q-title">2. Bagaimana sistem AI dalam aplikasi olahraga menyesuaikan latihan jika siswa melaporkan kurang tidur?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="a" /> Menaikkan intensitas ke zona maksimal agar cepat bugar</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="b" /> Menurunkan zona intensitas dan menyarankan pemulihan aktif</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="c" /> Menghilangkan tahap pemanasan dan pendinginan</label>
+            <div class="quiz-feedback" id="fb-q2"></div>
+          </div>
+
+          <div class="quiz-item" data-q="q3">
+            <p class="q-title">3. Latihan shuttle run dan zig-zag cone terutama bertujuan melatih komponen kebugaran...</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="a" /> Kelincahan (agility) dan koordinasi gerak</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="b" /> Kelenturan statis punggung</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="c" /> Keseimbangan diam (static balance)</label>
+            <div class="quiz-feedback" id="fb-q3"></div>
+          </div>
+
+          <div class="quiz-item" data-q="q4">
+            <p class="q-title">4. Indeks Massa Tubuh (IMT) dihitung menggunakan rumus matematis...</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="a" /> Berat badan (kg) ÷ Tinggi badan (cm)</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="b" /> Tinggi badan (m)² ÷ Berat badan (kg)</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="c" /> Berat badan (kg) ÷ [Tinggi badan (m)]²</label>
+            <div class="quiz-feedback" id="fb-q4"></div>
+          </div>
+
+          <div class="quiz-item" data-q="q5">
+            <p class="q-title">5. Teknologi kecerdasan artifisial yang menggunakan kamera untuk mendeteksi sudut sendi saat siswa melakukan squat atau push-up disebut...</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="a" /> Pose Estimation / Computer Vision</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="b" /> Pengolah kata otomatis (Word Processor)</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="c" /> Kompresi audio digital</label>
+            <div class="quiz-feedback" id="fb-q5"></div>
+          </div>
+
+          <div class="quiz-item" data-q="q6">
+            <p class="q-title">6. Dalam prinsip latihan FITT, huruf "I" (Intensity) pada latihan kardio paling mudah dipantau di lapangan melalui...</p>
+            <label class="quiz-option"><input type="radio" name="q6" value="a" /> Warna sepatu olahraga yang dipakai</label>
+            <label class="quiz-option"><input type="radio" name="q6" value="b" /> Denyut nadi latihan per menit (bpm) atau skala kelelahan (RPE)</label>
+            <label class="quiz-option"><input type="radio" name="q6" value="c" /> Panjang lintasan lari standar</label>
+            <div class="quiz-feedback" id="fb-q6"></div>
+          </div>
+
+          <div class="quiz-item" data-q="q7">
+            <p class="q-title">7. Dalam pemrograman aplikasi kebugaran, struktur percabangan (IF–ELSE) berfungsi untuk...</p>
+            <label class="quiz-option"><input type="radio" name="q7" value="a" /> Mengubah warna layar monitor secara acak</label>
+            <label class="quiz-option"><input type="radio" name="q7" value="b" /> Menentukan kategori IMT dan menyesuaikan rekomendasi latihan berdasarkan kondisi input siswa</label>
+            <label class="quiz-option"><input type="radio" name="q7" value="c" /> Menghapus seluruh riwayat browser</label>
+            <div class="quiz-feedback" id="fb-q7"></div>
+          </div>
+
+          <div class="quiz-item" data-q="q8">
+            <p class="q-title">8. Tujuan utama melakukan pendinginan (cooling down) setelah latihan inti PJOK adalah...</p>
+            <label class="quiz-option"><input type="radio" name="q8" value="a" /> Menurunkan denyut nadi secara bertahap dan membantu pemulihan otot</label>
+            <label class="quiz-option"><input type="radio" name="q8" value="b" /> Meningkatkan suhu inti tubuh setinggi mungkin</label>
+            <label class="quiz-option"><input type="radio" name="q8" value="c" /> Menggantikan kebutuhan minum air putih</label>
+            <div class="quiz-feedback" id="fb-q8"></div>
+          </div>
+
+          <div class="quiz-item" data-q="q9">
+            <p class="q-title">9. Mengapa perangkat wearable (seperti smartwatch) memerlukan data awal berupa usia, berat badan, dan jenis kelamin pengguna?</p>
+            <label class="quiz-option"><input type="radio" name="q9" value="a" /> Agar tampilan jam terlihat lebih berwarna</label>
+            <label class="quiz-option"><input type="radio" name="q9" value="b" /> Sebagai parameter masukan bagi algoritma untuk memperkirakan zona nadi dan pembakaran kalori secara personal</label>
+            <label class="quiz-option"><input type="radio" name="q9" value="c" /> Untuk menghemat daya baterai layar</label>
+            <div class="quiz-feedback" id="fb-q9"></div>
+          </div>
+
+          <div class="quiz-item" data-q="q10">
+            <p class="q-title">10. Sikap literasi digital yang tepat saat menggunakan aplikasi AI pelatih kebugaran adalah...</p>
+            <label class="quiz-option"><input type="radio" name="q10" value="a" /> Memaksakan target latihan AI meskipun merasakan nyeri dada atau pusing</label>
+            <label class="quiz-option"><input type="radio" name="q10" value="b" /> Menjadikan rekomendasi AI sebagai panduan edukatif dan tetap mendengarkan sinyal tubuh serta arahan guru PJOK</label>
+            <label class="quiz-option"><input type="radio" name="q10" value="c" /> Mengisi data tinggi dan berat badan secara asal-asalan</label>
+            <div class="quiz-feedback" id="fb-q10"></div>
+          </div>
+
+          <div class="row-2">
+            <button type="submit" class="btn-primary">Periksa Jawaban &amp; Lihat Pembahasan</button>
+            <button type="button" id="resetQuizBtn" class="btn-secondary" style="width:100%; margin-top:6px;">Ulangi Kuis</button>
+          </div>
+        </form>
+
+        <div id="quizResult" class="quiz-result"></div>
+      </section>
+    </div>
+
+    <!-- TAB 4: REKAP KELAS -->
+    <div id="tab-rekap" class="tab-panel">
+      <section class="card">
+        <h2>Log Latihan &amp; Nilai Kuis Siswa (Rekap Kelas PJOK)</h2>
+        <p style="font-size: 0.9rem; color: var(--muted);">
+          Data analisis kebugaran dan nilai kuis siswa otomatis tersimpan di browser dan dapat diekspor ke file CSV (Microsoft Excel).
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Siswa</th>
+                <th>Usia</th>
+                <th>IMT</th>
+                <th>Target Nadi</th>
+                <th>Fokus Latihan</th>
+                <th>Kondisi</th>
+                <th>Nilai Kuis</th>
+              </tr>
+            </thead>
+            <tbody id="logBody">
+              <tr>
+                <td colspan="7" style="text-align:center; color:#64748b;">Belum ada data tersimpan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button type="button" id="exportCsvBtn" class="btn-secondary">Unduh Rekap Kelas (.CSV)</button>
+        <button type="button" id="clearLogBtn" class="btn-secondary">Hapus Semua Data</button>
+        <div id="rekapStatus" class="status-toast"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Navigasi Tab
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        tabPanels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Penyimpanan Lokal (LocalStorage) dengan fallback memori
+    const STORAGE_KEY = "pjok_ai_coach_logs_v3";
+    let logs = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) logs = JSON.parse(saved);
+    } catch (e) {
+      logs = [];
+    }
+
+    function saveLogs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      } catch (e) {}
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Sinyal Suara Beep Web Audio API untuk Timer
+    function playBeep(freq, durationMs) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq || 880;
+        gain.gain.value = 0.15;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => {
+          osc.stop();
+          ctx.close();
+        }, durationMs || 200);
+      } catch (e) {}
+    }
+
+    // Algoritma Kebugaran & AI Rekomendasi
+    function hitungIMT(beratKg, tinggiCm) {
+      const tinggiM = tinggiCm / 100;
+      const imt = beratKg / (tinggiM * tinggiM);
+      let kategori = "";
+      if (imt < 18.5) kategori = "Berat Badan Kurang";
+      else if (imt < 25) kategori = "Normal / Ideal";
+      else if (imt < 30) kategori = "Berat Badan Berlebih";
+      else kategori = "Obesitas";
+
+      return { nilai: imt.toFixed(1), kategori };
+    }
+
+    function hitungTargetNadi(usia, level, kondisi) {
+      const dnm = 220 - usia;
+      let minFactor = 0.6;
+      let maxFactor = 0.75;
+
+      if (level === "pemula") {
+        minFactor = 0.55;
+        maxFactor = 0.7;
+      } else if (level === "aktif") {
+        minFactor = 0.7;
+        maxFactor = 0.85;
+      }
+
+      if (kondisi === "pegal" || kondisi === "kurang_tidur") {
+        minFactor = Math.max(0.5, minFactor - 0.1);
+        maxFactor = Math.max(0.65, maxFactor - 0.1);
+      }
+
+      return {
+        dnm,
+        minBpm: Math.round(dnm * minFactor),
+        maxBpm: Math.round(dnm * maxFactor)
+      };
+    }
+
+    function estimasiKalori(beratKg, durasiMenit, fokus, level) {
+      const baseMets = {
+        kardio: 7.0,
+        kekuatan: 5.0,
+        kelincahan: 6.5,
+        kebugaran: 5.5
+      };
+      let mets = baseMets[fokus] || 5.5;
+      if (level === "pemula") mets *= 0.85;
+      if (level === "aktif") mets *= 1.15;
+      return Math.round(mets * beratKg * (durasiMenit / 60));
+    }
+
+    function buatRekomendasiAI({ imtObj, nadi, fokus, durasi, kondisi }) {
+      const pemanasanMenit = Math.max(5, Math.round(durasi * 0.15));
+      const pendinginanMenit = Math.max(5, Math.round(durasi * 0.15));
+      const intiMenit = Math.max(5, durasi - pemanasanMenit - pendinginanMenit);
+
+      let penyesuaianKondisi = "";
+      if (kondisi === "pegal") {
+        penyesuaianKondisi = "AI menurunkan intensitas ke zona pemulihan aktif dan memperbanyak peregangan agar otot tidak tegang.";
+      } else if (kondisi === "kurang_tidur") {
+        penyesuaianKondisi = "AI menyarankan intensitas ringan-sedang, hidrasi cukup, serta menghindari beban eksplosif maksimal hari ini.";
+      } else {
+        penyesuaianKondisi = "Kondisi siswa bugar; AI menyusun sesi terukur sesuai target kebugaran dan zona denyut nadi aman.";
+      }
+
+      let penyesuaianIMT = "";
+      if (imtObj.kategori === "Berat Badan Kurang") {
+        penyesuaianIMT = "Fokuskan latihan pada penguatan otot bertahap disertai asupan gizi seimbang.";
+      } else if (imtObj.kategori === "Berat Badan Berlebih" || imtObj.kategori === "Obesitas") {
+        penyesuaianIMT = "Prioritaskan gerakan low-to-moderate impact (jalan cepat, circuit ringan) untuk menjaga kesehatan sendi.";
+      } else {
+        penyesuaianIMT = "IMT berada di rentang normal; pertahankan komposisi tubuh melalui latihan aerobik dan kekuatan seimbang.";
+      }
+
+      const bankLatihan = {
+        kardio: [
+          `Pemanasan (${pemanasanMenit} mnt): Jalan cepat, arm circles, mobility pinggul & pergelangan kaki.`,
+          `Latihan Inti (${intiMenit} mnt): Interval jogging 2 menit + jalan cepat 1 menit, jaga denyut nadi di ${nadi.minBpm}–${nadi.maxBpm} bpm.`,
+          `Pendinginan (${pendinginanMenit} mnt): Jalan pelan dan peregangan statis otot betis serta paha.`
+        ],
+        kekuatan: [
+          `Pemanasan (${pemanasanMenit} mnt): Jumping jacks ringan, hip hinge, dan rotasi bahu.`,
+          `Latihan Inti (${intiMenit} mnt): Sirkuit 3 ronde (push-up/knee push-up, squat, plank 20–40 detik, glute bridge) dengan jeda 45–60 detik.`,
+          `Pendinginan (${pendinginanMenit} mnt): Child's pose, chest stretch, dan pernapasan dalam.`
+        ],
+        kelincahan: [
+          `Pemanasan (${pemanasanMenit} mnt): High knees ringan, side shuffle pelan, dan ankle hops.`,
+          `Latihan Inti (${intiMenit} mnt): Shuttle run 5–10 meter, cone zig-zag, dan latihan reaksi gerak cepat.`,
+          `Pendinginan (${pendinginanMenit} mnt): Peregangan paha dalam, pinggul, dan relaksasi otot kaki.`
+        ],
+        kebugaran: [
+          `Pemanasan (${pemanasanMenit} mnt): Mobilisasi seluruh sendi dan gerakan ritmis ringan.`,
+          `Latihan Inti (${intiMenit} mnt): Kombinasi kardio sedang + latihan beban tubuh sendiri (squat, plank, lunges).`,
+          `Pendinginan (${pendinginanMenit} mnt): Peregangan menyeluruh dan evaluasi skala kelelahan.`
+        ]
+      };
+
+      return {
+        ringkasanAI: `${penyesuaianKondisi} ${penyesuaianIMT}`,
+        daftarLatihan: bankLatihan[fokus] || bankLatihan.kebugaran
+      };
+    }
+
+    const form = document.getElementById("fitForm");
+    const outputArea = document.getElementById("outputArea");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value.trim() || "Siswa SMA";
+      const usia = parseInt(document.getElementById("usia").value, 10);
+      const tinggi = parseFloat(document.getElementById("tinggi").value);
+      const berat = parseFloat(document.getElementById("berat").value);
+      const level = document.getElementById("level").value;
+      const fokus = document.getElementById("fokus").value;
+      const durasi = parseInt(document.getElementById("durasi").value, 10);
+      const kondisi = document.getElementById("kondisi").value;
+
+      const fokusSelect = document.getElementById("fokus");
+      const kondisiSelect = document.getElementById("kondisi");
+      const fokusLabel = fokusSelect.options[fokusSelect.selectedIndex].text;
+      const kondisiLabel = kondisiSelect.options[kondisiSelect.selectedIndex].text;
+
+      const imtObj = hitungIMT(berat, tinggi);
+      const nadi = hitungTargetNadi(usia, level, kondisi);
+      const kalori = estimasiKalori(berat, durasi, fokus, level);
+      const ai = buatRekomendasiAI({ imtObj, nadi, fokus, durasi, kondisi });
+
+      outputArea.className = "";
+      outputArea.innerHTML = `
+        <p style="font-size:0.9rem; margin-bottom:10px;">
+          Profil: <strong>${escapeHtml(nama)}</strong> (${usia} thn) • Fokus: <strong>${escapeHtml(fokusLabel)}</strong>
+        </p>
+        <div class="metrics">
+          <div class="metric-box">
+            <div class="metric-label">IMT</div>
+            <div class="metric-value">${imtObj.nilai}</div>
+            <div class="metric-sub">${escapeHtml(imtObj.kategori)}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">TARGET NADI</div>
+            <div class="metric-value">${nadi.minBpm}–${nadi.maxBpm}</div>
+            <div class="metric-sub">bpm (Maks ~${nadi.dnm})</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">EST. KALORI</div>
+            <div class="metric-value">~${kalori}</div>
+            <div class="metric-sub">kkal (${durasi} menit)</div>
+          </div>
+        </div>
+        <div class="ai-box">
+          <h3>Umpan Balik AI Coach</h3>
+          <p>${escapeHtml(ai.ringkasanAI)}</p>
+        </div>
+        <strong style="font-size:0.92rem;">Rangkaian Latihan Terstruktur (${durasi} Menit):</strong>
+        <ul class="workout-list">
+          ${ai.daftarLatihan.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}
+        </ul>
+        <div class="safety-note">
+          <strong>Catatan Keselamatan PJOK:</strong> Alat ini bersifat edukatif untuk pembelajaran PJOK. Hentikan latihan jika siswa mengalami pusing, nyeri dada, sesak napas berlebih, atau nyeri sendi tajam.
+        </div>
+      `;
+
+      // Sinkronkan nama ke kolom kuis jika masih kosong
+      const quizNamaInput = document.getElementById("quizNama");
+      if (quizNamaInput && !quizNamaInput.value.trim()) {
+        quizNamaInput.value = nama;
+      }
+
+      logs.unshift({
+        nama,
+        usia: `${usia} thn`,
+        imt: `${imtObj.nilai} (${imtObj.kategori})`,
+        nadi: `${nadi.minBpm}-${nadi.maxBpm} bpm`,
+        fokusLabel,
+        kondisiLabel,
+        nilaiKuis: "-"
+      });
+      saveLogs();
+      renderLogTable();
+    });
+
+    // Timer Interval (sinkron real-time dengan input durasi & ronde)
+    let timerInterval = null;
+    let isWorkPhase = true;
+    let currentRound = 1;
+    let isFreshState = true;
+    let remainingSec = 30;
+
+    const workSecInput = document.getElementById("workSec");
+    const restSecInput = document.getElementById("restSec");
+    const totalRoundsInput = document.getElementById("totalRounds");
+    const timerPhaseEl = document.getElementById("timerPhase");
+    const timerClockEl = document.getElementById("timerClock");
+    const timerRoundEl = document.getElementById("timerRound");
+
+    function getWorkSec() {
+      return Math.max(5, parseInt(workSecInput.value, 10) || 30);
+    }
+
+    function getRestSec() {
+      return Math.max(3, parseInt(restSecInput.value, 10) || 15);
+    }
+
+    function getTotalRounds() {
+      return Math.max(1, parseInt(totalRoundsInput.value, 10) || 4);
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      const totalRounds = getTotalRounds();
+      timerClockEl.textContent = formatTime(remainingSec);
+      timerRoundEl.textContent = `Ronde ${currentRound} dari ${totalRounds}`;
+      if (isFreshState) {
+        timerPhaseEl.textContent = "SIAP MULAI";
+        timerPhaseEl.style.color = "#38bdf8";
+      } else {
+        timerPhaseEl.textContent = isWorkPhase ? "FASE GERAK / KERJA" : "FASE ISTIRAHAT";
+        timerPhaseEl.style.color = isWorkPhase ? "#34d399" : "#fbbf24";
+      }
+    }
+
+    function syncFreshTimer() {
+      if (!timerInterval && isFreshState) {
+        remainingSec = getWorkSec();
+        updateTimerUI();
+      }
+    }
+
+    workSecInput.addEventListener("input", syncFreshTimer);
+    totalRoundsInput.addEventListener("input", () => {
+      if (!timerInterval) updateTimerUI();
+    });
+
+    document.getElementById("startTimerBtn").addEventListener("click", () => {
+      if (timerInterval) return;
+      if (isFreshState) {
+        remainingSec = getWorkSec();
+        isFreshState = false;
+        playBeep(880, 220);
+      }
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        const totalRounds = getTotalRounds();
+        if (remainingSec > 1) {
+          remainingSec--;
+          updateTimerUI();
+        } else {
+          if (isWorkPhase) {
+            isWorkPhase = false;
+            remainingSec = getRestSec();
+            playBeep(520, 260);
+            updateTimerUI();
+          } else {
+            if (currentRound < totalRounds) {
+              currentRound++;
+              isWorkPhase = true;
+              remainingSec = getWorkSec();
+              playBeep(880, 220);
+              updateTimerUI();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              isFreshState = true;
+              timerPhaseEl.textContent = "LATIHAN SELESAI!";
+              timerPhaseEl.style.color = "#38bdf8";
+              timerClockEl.textContent = "00:00";
+              playBeep(1040, 450);
+            }
+          }
+        }
+      }, 1000);
+    });
+
+    document.getElementById("pauseTimerBtn").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerPhaseEl.textContent = "DIJEDA";
+      }
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      isWorkPhase = true;
+      currentRound = 1;
+      isFreshState = true;
+      remainingSec = getWorkSec();
+      updateTimerUI();
+    });
+
+    // Kuis Interaktif (10 Soal + Pembahasan + Simpan ke Rekap)
+    const quizData = {
+      q1: {
+        ans: "b",
+        exp: "Jawaban benar: 220 − usia. Rumus ini dipakai untuk memperkirakan batas atas denyut nadi maksimal sebelum menentukan zona latihan aman (misalnya 60–80% DNM)."
+      },
+      q2: {
+        ans: "b",
+        exp: "Jawaban benar: Menurunkan zona intensitas dan menyarankan pemulihan aktif agar siswa terhindar dari kelelahan berlebih atau cedera."
+      },
+      q3: {
+        ans: "a",
+        exp: "Jawaban benar: Kelincahan (agility) dan koordinasi gerak, karena menuntut perubahan arah dan kecepatan secara cepat dan terkontrol."
+      },
+      q4: {
+        ans: "c",
+        exp: "Jawaban benar: Berat badan (kg) dibagi kuadrat tinggi badan dalam meter ([Tinggi badan (m)]²)."
+      },
+      q5: {
+        ans: "a",
+        exp: "Jawaban benar: Pose Estimation / Computer Vision memungkinkan AI mengenali titik-titik sendi tubuh dari kamera untuk mengevaluasi teknik gerak."
+      },
+      q6: {
+        ans: "b",
+        exp: "Jawaban benar: Denyut nadi latihan per menit (bpm) atau skala kelelahan subjektif (RPE) adalah indikator langsung intensitas latihan."
+      },
+      q7: {
+        ans: "b",
+        exp: "Jawaban benar: Struktur logika percabangan (IF–ELSE) membandingkan nilai input siswa (seperti IMT dan kondisi fisik) untuk menghasilkan keputusan yang sesuai."
+      },
+      q8: {
+        ans: "a",
+        exp: "Jawaban benar: Pendinginan membantu menormalkan denyut nadi dan pernapasan secara bertahap serta mengurangi kekakuan otot pasca-latihan."
+      },
+      q9: {
+        ans: "b",
+        exp: "Jawaban benar: Usia, berat badan, dan jenis kelamin menjadi variabel penting dalam rumus fisiologi untuk menghitung estimasi kalori dan zona nadi."
+      },
+      q10: {
+        ans: "b",
+        exp: "Jawaban benar: AI adalah alat bantu edukatif; keselamatan dan sinyal fisik tubuh serta pengawasan guru PJOK tetap menjadi prioritas utama."
+      }
+    };
+
+    const quizForm = document.getElementById("quizForm");
+    const quizResultEl = document.getElementById("quizResult");
+
+    quizForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let score = 0;
+      const keys = Object.keys(quizData);
+
+      keys.forEach((key) => {
+        const itemBox = document.querySelector(`.quiz-item[data-q="${key}"]`);
+        const fbBox = document.getElementById(`fb-${key}`);
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+
+        itemBox.classList.remove("correct", "incorrect");
+        fbBox.style.display = "block";
+
+        if (selected && selected.value === quizData[key].ans) {
+          score++;
+          itemBox.classList.add("correct");
+          fbBox.innerHTML = `<strong>Benar!</strong> ${escapeHtml(quizData[key].exp)}`;
+        } else {
+          itemBox.classList.add("incorrect");
+          fbBox.innerHTML = `<strong>Kurang tepat.</strong> ${escapeHtml(quizData[key].exp)}`;
+        }
+      });
+
+      const nilai = Math.round((score / keys.length) * 100);
+      let predikat = "Perlu Pendalaman";
+      if (nilai >= 90) predikat = "Sangat Baik (Mahir)";
+      else if (nilai >= 70) predikat = "Baik (Tuntas)";
+      else if (nilai >= 50) predikat = "Cukup";
+
+      const siswaKuis = document.getElementById("quizNama").value.trim();
+      let infoSimpan = "";
+      if (siswaKuis) {
+        const existing = logs.find((item) => item.nama.toLowerCase() === siswaKuis.toLowerCase());
+        if (existing) {
+          existing.nilaiKuis = `${nilai}/100 (${predikat})`;
+        } else {
+          logs.unshift({
+            nama: siswaKuis,
+            usia: "-",
+            imt: "-",
+            nadi: "-",
+            fokusLabel: "Evaluasi Kuis Literasi",
+            kondisiLabel: "-",
+            nilaiKuis: `${nilai}/100 (${predikat})`
+          });
+        }
+        saveLogs();
+        renderLogTable();
+        infoSimpan = ` Nilai otomatis tercatat di tab Rekap Kelas untuk <strong>${escapeHtml(siswaKuis)}</strong>.`;
+      }
+
+      quizResultEl.style.display = "block";
+      quizResultEl.innerHTML = `Hasil Evaluasi Kuis: <strong>${score} dari ${keys.length} soal benar</strong> (Nilai: <strong>${nilai}/100</strong> — Kategori: <strong>${predikat}</strong>).${infoSimpan}`;
+    });
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      quizForm.reset();
+      quizResultEl.style.display = "none";
+      document.querySelectorAll(".quiz-item").forEach((box) => {
+        box.classList.remove("correct", "incorrect");
+      });
+      document.querySelectorAll(".quiz-feedback").forEach((fb) => {
+        fb.style.display = "none";
+        fb.textContent = "";
+      });
+    });
+
+    // Tabel Rekap & Ekspor CSV (Aman pada semua mode browser)
+    const logBody = document.getElementById("logBody");
+    const rekapStatus = document.getElementById("rekapStatus");
+
+    function renderLogTable() {
+      if (logs.length === 0) {
+        logBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#64748b;">Belum ada data tersimpan.</td></tr>`;
+        return;
+      }
+      logBody.innerHTML = logs.map((item) => `
+        <tr>
+          <td><strong>${escapeHtml(item.nama)}</strong></td>
+          <td>${escapeHtml(String(item.usia))}</td>
+          <td>${escapeHtml(item.imt)}</td>
+          <td>${escapeHtml(item.nadi)}</td>
+          <td>${escapeHtml(item.fokusLabel)}</td>
+          <td>${escapeHtml(item.kondisiLabel)}</td>
+          <td><strong>${escapeHtml(item.nilaiKuis || "-")}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("clearLogBtn").addEventListener("click", () => {
+      logs = [];
+      saveLogs();
+      renderLogTable();
+      rekapStatus.textContent = "Semua data log berhasil dihapus.";
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (logs.length === 0) {
+        rekapStatus.textContent = "Belum ada data siswa untuk diekspor. Silakan lakukan analisis atau kuis terlebih dahulu.";
+        return;
+      }
+      const header = ["Nama Siswa", "Usia", "IMT", "Target Nadi", "Fokus Latihan", "Kondisi", "Nilai Kuis"];
+      const rows = logs.map((r) => [r.nama, r.usia, r.imt, r.nadi, r.fokusLabel, r.kondisiLabel, r.nilaiKuis || "-"]);
+      const csvContent = "\uFEFF" + [header, ...rows]
+        .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+        .join("\r\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rekap-kebugaran-pjok-sma.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      rekapStatus.textContent = "File rekap-kebugaran-pjok-sma.csv berhasil diunduh.";
+    });
+
+    renderLogTable();
+  </script>
+</body>
+</html>
